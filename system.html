@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Sure, You Love Me..? 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{background:#000;color:#fff;overflow:hidden}
+
+/* BACKGROUND VIDEO */
+.bg-video{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+}
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.6);
+  z-index:-1;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:20px;
+  animation:float 5s linear forwards
+}
+@keyframes float{
+  to{transform:translateY(-110vh);opacity:0}
+}
+
+/* PAGE */
+.page{
+  display:none;
+  height:100vh;
+  padding:20px;
+  align-items:center;
+  justify-content:center;
+  text-align:center
+}
+.active{display:flex}
+
+/* BUTTON */
+.btn,.game-btn{
+  padding:14px 38px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(135deg,#00c6ff,#0072ff);
+  color:#fff;
+  font-size:15px;
+  box-shadow:0 0 22px rgba(0,198,255,.9)
+}
+.game-btn{width:155px;margin:12px}
+
+/* CHAT */
+.chat-wrap{width:100%;max-width:420px}
+.upper-text{color:#00c6ff;font-size:14px;margin-bottom:6px}
+.typing-status{font-size:13px;color:#25D366;height:16px;margin-bottom:6px}
+.chat{
+  background:#0b141a;
+  border-radius:18px;
+  padding:14px;
+  max-height:58vh;
+  overflow-y:auto
+}
+
+/* HEADER */
+.header{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px
+}
+.header img{
+  width:38px;
+  height:38px;
+  border-radius:50%
+}
+.header .info{text-align:left}
+.header .info small{
+  color:#25D366;
+  font-size:12px
+}
+
+/* BUBBLE */
+.bubble{
+  background:#005c4b;
+  padding:10px 14px;
+  border-radius:14px 14px 14px 4px;
+  margin-bottom:10px;
+  max-width:80%;
+  font-size:14px;
+  position:relative
+}
+.tick{
+  font-size:11px;
+  position:absolute;
+  right:6px;
+  bottom:-14px;
+  color:#aaa
+}
+.blue{color:#53bdeb}
+
+/* SAD */
+.sad img{width:180px;border-radius:12px}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 BACKGROUND VIDEO (CHANGE HERE) -->
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="./assets/Video5.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<audio id="music" loop>
+<source src="./assets/music5.mp3">
+</audio>
+
+<audio id="typeSound">
+<source src="sound.mp3">
+</audio>
+
+<script>
+const girlName="Owner_Angel";
+const whatsappNumber="919581746810";
+const profilePic="https://i.ibb.co/TqP2S0bH/IMG-20260113-WA0012.jpg";
+</script>
+
+<!-- INTRO -->
+<div id="intro" class="page active">
+<div>
+<h1>Hey <span style="color:#00c6ff" id="name"></span> 💙</h1>
+<p>Your messages are my favorite notification 🤧</p>
+<button class="btn" onclick="start()">Continue 🚀</button>
+</div>
+</div>
+
+<!-- GAME -->
+<div id="game" class="page">
+<div>
+<h1>Are you sure,<br>You love me..! 🥺</h1>
+<button class="game-btn" onclick="yes()">YES 💙</button>
+<button class="game-btn" id="noBtn" onclick="no()">NO 😒</button>
+</div>
+</div>
+
+<!-- SAD -->
+<div id="sad" class="page sad">
+<div>
+<img src="https://media.giphy.com/media/ISOckXUybVfQ4/giphy.gif">
+<h2>~ Jyada nakhre mat karo, Bahot marunga 😠</h2>
+<button class="btn" onclick="sadWA()">Say Sorry 🤧</button>
+</div>
+</div>
+
+<!-- CHAT -->
+<div id="chatPage" class="page">
+<div class="chat-wrap">
+  <div class="header">
+    <img id="dp">
+    <div class="info">
+      <strong id="hname"></strong><br>
+      <small>online</small>
+    </div>
+  </div>
+
+  <div class="upper-text">I know you love me dear 😆</div>
+  <div class="typing-status" id="typingStatus"></div>
+  <div class="chat" id="chatBox"></div>
+  <button class="btn" onclick="loveWA()">Send Message 💌</button>
+</div>
+</div>
+
+<script>
+name.innerText=girlName;
+hname.innerText=girlName;
+dp.src=profilePic;
+
+let noCount=0;
+
+function show(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+function start(){music.play();show("game")}
+function no(){
+ noCount++;
+ noBtn.style.position="absolute";
+ noBtn.style.left=Math.random()*70+"%";
+ noBtn.style.top=Math.random()*70+"%";
+ if(noCount>=5)show("sad")
+}
+function yes(){
+ show("chatPage");
+ hearts();
+ typing([
+  "I love you ❤️",
+  "You are my happiness 🌸",
+  "You are my safe place 💙",
+  "I want forever with you 🥺"
+ ]);
+ setTimeout(()=>{
+  typing(["🎁 Surprise: Nothing now 💍❤️"]);
+ },10000);
+}
+function typing(msgs){
+ let i=0;
+ function next(){
+  if(i>=msgs.length){typingStatus.innerText="";return}
+  typingStatus.innerText="typing...";
+  typeSound.play();
+  setTimeout(()=>{
+   typeSound.pause();typeSound.currentTime=0;
+   typingStatus.innerText="";
+   let b=document.createElement("div");
+   b.className="bubble";
+   b.innerHTML=msgs[i]+'<span class="tick">✔✔</span>';
+   chatBox.appendChild(b);
+   setTimeout(()=>b.querySelector(".tick").classList.add("blue"),900);
+   chatBox.scrollTop=chatBox.scrollHeight;
+   i++;setTimeout(next,800);
+  },900);
+ }next();
+}
+function hearts(){
+ setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💙";
+  h.style.left=Math.random()*100+"%";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),5000);
+ },300);
+}
+function loveWA(){
+ location.href=`https://wa.me/${whatsappNumber}?text=`+
+ encodeURIComponent("I know you love me so much 💙 You are my Heartbeat 🤧");
+}
+function sadWA(){
+ location.href=`https://wa.me/${whatsappNumber}?text=`+
+ encodeURIComponent("Sorry, I don't love you 🤧");
+}
+</script>
+
+</body>
+</html>
